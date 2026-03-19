@@ -1,0 +1,158 @@
+/* style.css — IoT 모니터링 다크 테마 */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+    --bg:       #0d1117;
+    --surface:  #161b22;
+    --border:   #30363d;
+    --text:     #c9d1d9;
+    --muted:    #8b949e;
+    --blue:     #58a6ff;
+    --green:    #3fb950;
+    --orange:   #d29922;
+    --red:      #f85149;
+    --purple:   #bc8cff;
+    --teal:     #39c5cf;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Segoe UI', 'Noto Sans KR', sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* ── 헤더 ── */
+.top-bar {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 14px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+.top-bar h1 { font-size: 1.2rem; color: var(--blue); }
+.top-bar .sub { font-size: .75rem; color: var(--muted); }
+
+.live-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #0d2b1a;
+    border: 1px solid var(--green);
+    color: var(--green);
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: .75rem;
+    font-weight: 600;
+}
+.dot {
+    width: 7px; height: 7px; border-radius: 50%;
+    background: var(--green);
+    animation: pulse 1.2s ease-in-out infinite;
+}
+@keyframes pulse {
+    0%,100% { opacity:1; transform:scale(1); }
+    50%      { opacity:.3; transform:scale(1.5); }
+}
+
+/* ── 레이아웃 ── */
+.container { max-width: 1400px; margin: 0 auto; padding: 20px 24px; }
+
+/* ── 통계 카드 ── */
+.stats-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 14px;
+    margin-bottom: 20px;
+}
+.stat-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px 16px;
+    text-align: center;
+}
+.stat-card .val { font-size: 1.9rem; font-weight: 700; }
+.stat-card .lbl { font-size: .72rem; color: var(--muted); margin-top: 2px; }
+.c-blue   .val { color: var(--blue); }
+.c-green  .val { color: var(--green); }
+.c-orange .val { color: var(--orange); }
+.c-red    .val { color: var(--red); }
+.c-purple .val { color: var(--purple); }
+.c-teal   .val { color: var(--teal); }
+
+/* ── 디바이스 카드 그리드 ── */
+.device-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 14px;
+    margin-bottom: 20px;
+}
+.device-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+    transition: border-color .2s;
+}
+.device-card.alert { border-color: var(--red); background: #1f0c0c; }
+.device-card .dev-id {
+    font-weight: 700; font-size: .9rem; color: var(--blue);
+    margin-bottom: 10px;
+    display: flex; justify-content: space-between; align-items: center;
+}
+.alert-tag {
+    font-size: .7rem; background: var(--red); color: #fff;
+    padding: 1px 7px; border-radius: 10px; font-weight: 600;
+}
+.sensor-row {
+    display: flex; justify-content: space-between;
+    padding: 4px 0; border-bottom: 1px solid var(--border);
+    font-size: .82rem;
+}
+.sensor-row:last-child { border-bottom: none; }
+.sensor-row .sk { color: var(--muted); }
+.sensor-row .sv { font-weight: 600; }
+.sv.warn { color: var(--red); }
+
+/* ── 패널 ── */
+.panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px;
+    margin-bottom: 20px;
+}
+.panel h2 {
+    font-size: .95rem; color: var(--muted);
+    margin-bottom: 12px;
+    border-bottom: 1px solid var(--border); padding-bottom: 8px;
+}
+
+/* ── 테이블 ── */
+table { width: 100%; border-collapse: collapse; font-size: .82rem; }
+th { color: var(--muted); font-weight: 600; padding: 8px 10px; text-align: left; border-bottom: 1px solid var(--border); }
+td { padding: 7px 10px; border-bottom: 1px solid #1c2130; }
+tr:hover td { background: #1c2130; }
+td.alert-row { color: var(--red); font-weight: 600; }
+
+.badge-ok    { color: var(--green); font-size: .75rem; }
+.badge-alert { color: var(--red);   font-size: .75rem; font-weight: 700; }
+
+/* ── 갱신 정보 ── */
+.refresh-bar {
+    text-align: center;
+    color: var(--muted);
+    font-size: .75rem;
+    padding: 16px 0 8px;
+}
+.refresh-bar a { color: var(--blue); text-decoration: none; }
+
+@media (max-width: 768px) {
+    .stats-row { grid-template-columns: repeat(2, 1fr); }
+}

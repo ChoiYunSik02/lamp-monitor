@@ -1,0 +1,7 @@
+# DB 비밀번호가 있는 파일은 실제 배포 시 별도 관리
+# config/db.php
+
+# 시스템 파일
+.DS_Store
+Thumbs.db
+*.log
