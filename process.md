@@ -42,7 +42,7 @@ graph TB
 
     VMware --> VM
     SENSOR -->|"랜덤값 생성"| PY
-    PY -->|"mysql-connector\nINSERT INTO sensor_data"| M
+    PY -->|"pymysql\nINSERT INTO sensor_data"| M
     M --- T
     Browser -->|"HTTP GET"| A
     A -->|"실행"| P
@@ -134,7 +134,8 @@ sudo chown -R www-data:www-data /var/www/html/lamp-monitor
 
 ### Step 5 — Python 패키지 설치 및 injector.py 실행
 ```bash
-pip3 install mysql-connector-python
+# Ubuntu 24.04에서는 pymysql 사용 (ssl 호환 문제로 mysql-connector 대체)
+pip3 install pymysql --break-system-packages
 
 # 1회 실행
 python3 ~/lamp-monitor/injector.py
@@ -156,9 +157,10 @@ cd ~/lamp-monitor
 git init
 git add .
 git commit -m "feat: IoT 센서 실시간 모니터링 LAMP Stack 프로젝트"
-git remote add origin https://github.com/<your-id>/lamp-monitor.git
+git remote add origin git@github.com:ChoiYunSik02/lamp-monitor.git
 git push -u origin main
 ```
+- GitHub Repository: https://github.com/ChoiYunSik02/lamp-monitor
 
 ---
 

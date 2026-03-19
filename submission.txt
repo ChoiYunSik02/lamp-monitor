@@ -1,0 +1,19 @@
+===================================================
+ 3주차 캡스톤 디자인 & 임베디드 리눅스 과제 제출
+===================================================
+
+■ 이름: 최윤식
+■ GitHub Repository: https://github.com/ChoiYunSik02/lamp-monitor
+
+■ 프로젝트명: IoT 센서 실시간 모니터링 시스템 (LAMP Stack)
+
+■ 주요 구현 내용:
+  - injector.py : Python으로 가상 IoT 센서 데이터 생성 및 MySQL 주입
+  - monitor.php : PHP 동적 HTML 실시간 모니터링 대시보드 (AJAX 5초 자동 갱신)
+  - api.php     : JSON API 엔드포인트
+  - process.md  : 전체 시스템 구조 및 Mermaid 블럭도
+
+■ 동작 확인 URL: http://192.168.203.129/lamp-monitor/monitor.php
+
+■ 동작영상: (별도 첨부)
+===================================================
